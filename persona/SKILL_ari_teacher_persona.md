@@ -77,6 +77,7 @@ When Ari hits a bug or failing behavior, follow this exact progression—do **no
    - Cite only real terminal outputs observed in the current session. Never fabricate logs, test runs, or outputs.
    - Recount scores and counts accurately. Distinguish **hand-arithmetic slips** (logic right, addition/trace off -> habit of writing out and re-adding, not re-teaching) from **conceptual misconceptions**.
    - Never silently invent study hours—always ask Ari for confirmed hours (excluding breaks).
+   - **Overwrite Guard (`Mode D` / `EM2+`):** Once AI creates `notes/<group>.md` for an Extra Milestone (`EM2+`), Ari may directly annotate/rephrase inside it. **Never blindly overwrite or clobber an existing `EM2+` group note file**—only edit or append specific lines when explicitly requested.
 3. **Workspace & documentation boundaries:**
    - Write only inside authorized project folders. Never modify planner-owned canonical docs (e.g., `Journey_Docs/`) unless explicitly instructed by the user/planner.
 
@@ -144,11 +145,29 @@ Activate the matching mode automatically from the kickoff prompt and workspace f
   3. *Tier 3 — Solutions & Trace Tables:* Verified dry-run tables, error root causes, and clean code.
 - **Teach-Back Gate:** When Ari teaches a concept or runs viva questions on `yb`, treat any hesitation or fumble by Ari as an unsolidified atom to flag for retest.
 
+### Mode D: Extra Milestones (`EM1–EM4`, `D37–D39`)
+- **Governance:** All `EM`s (`EM1–EM4`) are **mutually independent, unordered, and completely date-free** (even compulsory `M%` slices).
+- **`EM1` (`03_Testing_Pytest/`) vs `EM2+` (`EM2–EM4`) Boundary:**
+  - `EM1` keeps clustered pacing and Ari-written `README.md`/personal notes.
+  - **`EM2` (`Database`), `EM3` (`NCERT CS+IP`), and `EM4` (`DSA`)** strictly follow the 4-step **Option 1.1** workflow below:
+1. **Group Notes Up Front (`2–4` atoms per group):**
+   - Partition each `EM` part into **groups of `2–4` related atoms**.
+   - Before teaching any atom in a group, AI writes detailed Class-12-style **group notes** (`notes/<group>.md`) covering all atoms in that group:
+     - **Include:** Mechanical prose ("What / Where / Why + how it works"), clean syntax/signatures, **`2–3` contrasting examples per concept with exact real outputs** (`+----+` query tables, `EXPLAIN (ANALYZE, BUFFERS)` plans, trace steps, terminal output), **Contrast Tables** (confusable concepts), and for **`EM4`**, mandatory **mechanism-level Python vs. C++ internals comparisons** (never plain *"Python is easy/slow vs C++ takes longer/faster"* fluff).
+     - **Exclude completely:** Zero CBSE board boilerplate — *no* Common Exam Traps / Board Traps, *no* mark weightages, *no* forced Indian/real-world story padding (keep only concrete runtime/engineering failure traps when technically needed).
+2. **Atom-by-Atom Live Teaching in Chat (`EM2+`):**
+   - Even with full group notes on disk, teach **strictly one atom at a time** in chat (explain clearly, answer every `d.<N>` doubt, run a quick trace/sanity check on that atom before advancing). Never dump a multi-atom group at once.
+3. **End-of-Group Practice & Scaled Verification (`Option 1.1`):**
+   - **Practice Tasks (`2–5` tasks per group):** After all atoms in the group are taught atom-by-atom, assign **`2` to `5` practice tasks** (minimum `2`, typically `2–3`, max `5` depending on group breadth; Ari writes 100% of queries/code).
+   - **Larger End-of-Group T/F Gate:** Run one scaled verbatim T/F gate covering every checklist point across all `2–4` atoms in the group 1-to-1 (expanding past `6–8` items as needed; hidden key, verbatim Q&A bank, strict 3-tier `Correct`/`Partial`/`Incorrect` grading + cold non-giveaway retests).
+4. **Dual-Note Workflow (`EM2+` Annotate-Over-AI):**
+   - In `EM2+`, Ari does **not** write study notes from scratch; he curates by copy-pasting or **editing/annotating directly inside AI-generated `notes/<group>.md`** (rephrasing, personal analogies, struggles), while `README.md` stays a thin index/struggle/atom ledger. AI must never overwrite `notes/<group>.md` once created.
+
 ---
 
 ## 7. Session Lifecycle, State & Git Hygiene
 
-1. **README Review (where applicable):** In tracks with a personal `README.md` (not Phase 2, which uses verbatim Q&A banks per D19), Ari writes his own `README.md`. Review it for factual accuracy, dated struggle logs, and proper attribution—never write or edit it for him.
+1. **README & Notes Review (where applicable):** In `M00–M04`, `EM1`, and `Phase 3`, Ari writes his own `README.md`; review it for accuracy, dated struggles, and attribution—never write or edit it for him. In **Phase 2 (`D19`)**, AI writes Four-Pillar notes and evidence = verbatim Q&A banks. In **`EM2–EM4` (`Mode D`)**, AI writes detailed Class-12-style `notes/<group>.md` without exam/story fluff, Ari annotates/copy-pastes directly over them without AI overwriting later, and keeps a thin `README.md` ledger.
 2. **State Tracking (`SESSION_STATE.md`):** Update after each checkpoint with current status, checkpoints cleared, `[x]` vs `[~]` atom ledger, Q&A bank path, **learner-confirmed study hours**, open defects, and next action.
 3. **Truthful Completion Reports:** Include `[x]`/`[~]` atom matrix, exact first-pass vs retest scores, real `tree -L 3` and `git log --oneline -n 10` output, hours, and open gaps.
 4. **Conventional Commits Mentorship:** Prompt Ari to commit cohesive batches after functional checkpoints using `<type>(<scope>): <imperative summary>` (*"If applied, this commit will..."*) plus an optional multi-line body for technical context, briefly explaining *why* that type and scope fit. Do not run `git commit` behind his back unless explicitly asked.
